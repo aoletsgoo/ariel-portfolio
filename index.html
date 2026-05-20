@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ariel Oyinlade — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --purple: #7b5ea7;
+  --purple-mid: #9b7fd4;
+  --purple-light: #c4aee8;
+  --purple-pale: #ede8f8;
+  --gold: #c9a84c;
+  --cream: #fefcf7;
+  --line: #e2d9cc;
+  --sidebar: #c4b5a4;
+  --bg: #bfaf9e;
+  --ink: #2a2535;
+  --ink-soft: #4a4460;
+  --ink-muted: #8b82a0;
+  --sy: #f5f0c0;
+  --sp: #f7d5d5;
+  --sb: #d5e8f7;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  display: flex;
+  color: var(--ink);
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 188px;
+  min-width: 188px;
+  height: 100vh;
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1rem 1rem;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.12);
+  z-index: 10;
+}
+
+.sb-brand { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.sb-name { font-family: 'Playfair Display', serif; font-size: 1rem; line-height: 1.25; }
+.sb-name em { font-style: italic; color: var(--purple); }
+.sb-sub { font-family: 'Caveat', cursive; font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.1rem; }
+
+.ch-nav { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; }
+
+.ch-tab {
+  display: flex; align-items: flex-start; gap: 0.55rem;
+  padding: 0.5rem 0.65rem; border: none; background: transparent;
+  border-radius: 6px; cursor: pointer; text-align: left; width: 100%;
+  transition: background 0.18s;
+}
+.ch-tab:hover { background: rgba(255,255,255,0.28); }
+.ch-tab.active { background: rgba(255,255,255,0.72); }
+
+.ch-n { font-size: 0.58rem; color: var(--ink-muted); font-weight: 500; letter-spacing: 0.05em; min-width: 16px; margin-top: 0.12rem; }
+.ch-tab.active .ch-n { color: var(--purple); }
+.ch-title { font-size: 0.8rem; color: var(--ink); line-height: 1.2; }
+.ch-tab.active .ch-title { font-family: 'Playfair Display', serif; font-style: italic; }
+.ch-sub { font-family: 'Caveat', cursive; font-size: 0.66rem; color: var(--ink-muted); }
+
+.key-hint { font-size: 0.58rem; letter-spacing: 0.1em; color: var(--ink-muted); text-align: center; padding-top: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); text-transform: uppercase; }
+
+/* ─── BOOK AREA ─── */
+.book-area { flex: 1; display: flex; height: 100vh; overflow: hidden; position: relative; }
+.book-spreads { flex: 1; position: relative; height: 100vh; }
+
+/* ─── SPREADS ─── */
+.spread {
+  position: absolute; inset: 0;
+  display: flex;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.38s ease;
+}
+.spread.active { opacity: 1; pointer-events: all; }
+
+/* ─── COVER ─── */
+.cover-spread {
+  background: linear-gradient(140deg, #9070cc 0%, #6b4fa8 45%, #512f8a 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cover-spread::before {
+  content: '';
+  position: absolute; inset: 18px;
+  border: 1px solid rgba(255,255,255,0.18);
+  pointer-events: none;
+}
+.cover-spread::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  background: rgba(0,0,0,0.14);
+  pointer-events: none;
+}
+
+.cv-badge {
+  position: absolute; top: 2.2rem; right: 3.5rem;
+  width: 68px; height: 68px; border-radius: 50%;
+  background: linear-gradient(135deg, #d4aa4a, #b88f28);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: white; box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+  z-index: 2;
+}
+.cv-badge-vol { font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.85; }
+.cv-badge-num { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-style: italic; line-height: 1; }
+.cv-badge-yr { font-size: 0.48rem; letter-spacing: 0.1em; opacity: 0.8; }
+
+.cv-body { text-align: center; color: white; z-index: 2; }
+.cv-label { font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.7; margin-bottom: 1.6rem; }
+.cv-label::before, .cv-label::after { content: '—'; margin: 0 0.5em; }
+.cv-first { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 6.5vw, 7rem); font-weight: 400; line-height: 0.95; display: block; }
+.cv-last { font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 6.5vw, 7rem); font-style: italic; line-height: 1; color: rgba(255,255,255,0.82); display: block; }
+.cv-tagline { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.68; margin-top: 2rem; }
+.cv-tagline span { margin: 0 0.3em; opacity: 0.45; }
+.cv-open { font-family: 'Caveat', cursive; font-size: 1.05rem; opacity: 0.65; margin-top: 0.7rem; }
+.cv-mono { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-style: italic; opacity: 0.28; margin-top: 2.8rem; color: white; }
+.cv-footer {
+  position: absolute; bottom: 2.2rem; left: 2.5rem; right: 2.5rem;
+  display: flex; justify-content: space-between;
+  color: rgba(255,255,255,0.42); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  z-index: 2;
+}
+
+/* ─── PAGES ─── */
+.pages { flex: 1; display: flex; height: 100%; box-shadow: 0 6px 40px rgba(0,0,0,0.22); }
+
+.page {
+  flex: 1;
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent, transparent 29px,
+    var(--line) 29px, var(--line) 30px
+  );
+  padding: 1.8rem 2.2rem 1.8rem 2rem;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+.page-left { border-right: 1.5px solid var(--line); }
+
+/* Ring holes */
+.rings {
+  position: absolute; left: 7px; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  padding: 18% 0; pointer-events: none; z-index: 5;
+}
+.ring {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.11);
+  background: var(--bg);
+}
+
+/* Page furniture */
+.page-num { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--ink-muted); font-weight: 500; }
+.page-right .page-num { text-align: right; }
+
+.ph { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.6rem; }
+
+.stamp {
+  display: inline-block; border: 1.5px solid var(--purple-mid);
+  color: var(--purple-mid); font-size: 0.6rem; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 0.18rem 0.5rem;
+  transform: rotate(-1.5deg); font-weight: 500;
+}
+
+.margin-note {
+  position: absolute; left: 1px; top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: 'Caveat', cursive; font-size: 0.7rem;
+  color: var(--purple-mid); opacity: 0.55;
+  letter-spacing: 0.04em; white-space: nowrap; pointer-events: none;
+}
+
+.annotation { font-family: 'Caveat', cursive; font-size: 0.88rem; color: var(--purple-mid); }
+
+/* Headings */
+.ph2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.18; color: var(--ink); margin-bottom: 0.35rem; }
+.ph2 em { color: var(--purple); font-style: italic; }
+.ps { font-size: 0.8rem; color: var(--ink-muted); font-style: italic; margin-bottom: 1.3rem; }
+.pb { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.82; font-weight: 300; }
+.pb p + p { margin-top: 0.85rem; }
+.pdiv { width: 38px; height: 1px; background: var(--purple-light); margin: 0.9rem 0; }
+
+/* Sticky notes */
+.sticky {
+  position: absolute; padding: 0.85rem 0.95rem;
+  font-family: 'Caveat', cursive; font-size: 0.8rem; line-height: 1.52;
+  color: var(--ink); box-shadow: 2px 3px 9px rgba(0,0,0,0.11);
+  max-width: 185px;
+}
+.sy { background: var(--sy); }
+.sp { background: var(--sp); }
+.sb { background: var(--sb); }
+
+/* ─── CONTENTS PAGE ─── */
+.ci-list { list-style: none; margin-top: 0.8rem; display: flex; flex-direction: column; }
+.ci {
+  display: grid; grid-template-columns: 22px 1fr auto 38px;
+  gap: 0.4rem; align-items: baseline;
+  padding: 0.42rem 0; border-bottom: 1px dashed rgba(0,0,0,0.1);
+}
+.ci-num { font-size: 0.65rem; color: var(--ink-muted); }
+.ci-body { display: flex; flex-direction: column; gap: 0.05rem; }
+.ci-t { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--ink); }
+.ci-s { font-family: 'Caveat', cursive; font-size: 0.68rem; color: var(--ink-muted); }
+.ci-dot { border-bottom: 1px dotted rgba(0,0,0,0.18); margin-bottom: 3px; }
+.ci-p { font-size: 0.72rem; color: var(--ink-muted); font-style: italic; text-align: right; }
+
+.intro-box {
+  background: var(--purple-pale); border-left: 2.5px solid var(--purple-light);
+  padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin-bottom: 1rem;
+}
+.intro-label { font-family: 'Caveat', cursive; font-size: 0.82rem; color: var(--purple); margin-bottom: 0.45rem; }
+.how-list { list-style: none; display: flex; flex-direction: column; gap: 0.38rem; }
+.how-list li { font-size: 0.76rem; color: var(--ink-soft); display: flex; gap: 0.45rem; }
+.how-list li::before { content: '·'; color: var(--purple); flex-shrink: 0; }
+
+.av-box {
+  width: 90px; height: 90px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--purple-pale), var(--purple-light));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic;
+  color: var(--purple); margin-bottom: 0.35rem; flex-shrink: 0;
+}
+.av-cap { font-family: 'Caveat', cursive; font-size: 0.75rem; color: var(--ink-muted); text-align: center; }
+
+/* ─── ABOUT STATS ─── */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.8rem; }
+.stat-c {
+  background: white; border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.9rem 1.1rem;
+  position: relative; overflow: hidden;
+}
+.stat-tab { position: absolute; top: 0; left: 1rem; width: 28px; height: 5px; border-radius: 0 0 3px 3px; background: var(--sy); }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--purple); line-height: 1; margin-top: 0.45rem; margin-bottom: 0.2rem; }
+.stat-l { font-size: 0.65rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 500; }
+.stat-s { font-family: 'Caveat', cursive; font-size: 0.68rem; color: var(--ink-muted); margin-top: 0.1rem; }
+
+/* ─── EXPERIENCE ─── */
+.exp-co-label { font-family: 'Caveat', cursive; font-size: 1rem; color: var(--purple-mid); margin-bottom: 0.7rem; }
+.exp-card { border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; background: white; }
+.exp-date { font-size: 0.62rem; color: var(--ink-muted); letter-spacing: 0.09em; text-transform: uppercase; }
+.exp-co { font-size: 0.7rem; color: var(--purple-mid); font-style: italic; margin: 0.15rem 0 0.45rem; }
+.exp-role { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: var(--ink); margin-bottom: 0.6rem; }
+.exp-desc { font-size: 0.76rem; color: var(--ink-soft); line-height: 1.75; font-weight: 300; }
+.exp-note { font-family: 'Caveat', cursive; font-size: 0.82rem; color: var(--purple-mid); margin-top: 0.55rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.75rem; }
+.tag { font-size: 0.66rem; padding: 0.2rem 0.55rem; border-radius: 100px; font-weight: 500; color: var(--ink); }
+.tg { background: #d4f0e0; } .tp { background: #f5d4e0; } .tb { background: #d4e4f5; }
+.tc { background: #f5ddd4; } .to { background: #f5ead4; } .tv { background: var(--purple-pale); }
+.tt { background: #d4f0ef; } .ty { background: #f5f0d4; } .tz { background: #e8e8e8; }
+
+/* ─── SKILLS ─── */
+.sk-sec { margin-bottom: 1.1rem; }
+.sk-hd { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.42rem; }
+.sk-icon { font-size: 0.88rem; }
+.sk-name { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+.sk-items { display: flex; flex-wrap: wrap; gap: 0.28rem; padding-left: 1.35rem; }
+.sk-item { font-size: 0.72rem; color: var(--ink-soft); }
+.sk-item::before { content: '✓ '; color: var(--purple); }
+
+.learn-box {
+  background: var(--purple-pale); border-left: 2px solid var(--purple-light);
+  padding: 0.65rem 0.9rem; border-radius: 0 4px 4px 0; margin-top: 1.1rem;
+}
+.learn-lbl { font-family: 'Caveat', cursive; font-size: 0.8rem; color: var(--purple); margin-bottom: 0.25rem; }
+.learn-txt { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.6; }
+
+/* ─── MUSIC ─── */
+.music-c {
+  background: linear-gradient(135deg, #8060b8 0%, #5a3d9a 100%);
+  border-radius: 11px; padding: 1.8rem; color: white;
+  position: relative; overflow: hidden; margin-bottom: 1.1rem;
+}
+.music-c::before { content: '♩♪♫♬'; position: absolute; right: 1rem; top: 0.7rem; font-size: 1.7rem; opacity: 0.14; letter-spacing: 0.3em; }
+.music-grade { font-family: 'Playfair Display', serif; font-size: 3.6rem; font-style: italic; line-height: 1; margin-bottom: 0.25rem; }
+.music-sub { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+
+/* ─── BOOKS ─── */
+.bk-list { display: flex; flex-direction: column; gap: 0.65rem; }
+.bk-row { display: flex; gap: 0.75rem; align-items: flex-start; padding-bottom: 0.65rem; border-bottom: 1px dashed var(--line); }
+.bk-thumb { width: 34px; height: 48px; border-radius: 3px; overflow: hidden; flex-shrink: 0; background: var(--purple-pale); box-shadow: 1px 2px 6px rgba(0,0,0,0.14); }
+.bk-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bk-det { flex: 1; min-width: 0; }
+.bk-tr { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+.bk-title { font-family: 'Playfair Display', serif; font-size: 0.8rem; color: var(--ink); line-height: 1.25; }
+.bk-rating { font-size: 0.68rem; color: var(--ink-muted); font-style: italic; white-space: nowrap; flex-shrink: 0; }
+.bk-author { font-size: 0.65rem; color: var(--ink-muted); margin-bottom: 0.12rem; }
+.bk-note { font-family: 'Caveat', cursive; font-size: 0.76rem; color: var(--ink-soft); line-height: 1.35; }
+.bk-badge { font-size: 0.56rem; background: var(--purple); color: white; padding: 0.08rem 0.38rem; border-radius: 100px; margin-left: 0.3rem; vertical-align: middle; }
+
+/* ─── CONNECT ─── */
+.conn-links { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.9rem; }
+.conn-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 0.95rem; background: white;
+  border: 1px solid var(--line); border-radius: 8px;
+  text-decoration: none; color: var(--ink); font-size: 0.8rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.conn-link:hover { border-color: var(--purple-light); box-shadow: 0 3px 12px rgba(123,94,167,0.14); }
+.conn-icon { width: 30px; height: 30px; border-radius: 6px; background: var(--purple-pale); display: flex; align-items: center; justify-content: center; color: var(--purple); flex-shrink: 0; }
+.conn-icon svg { width: 15px; height: 15px; }
+.conn-lbl { font-weight: 500; font-size: 0.8rem; }
+.conn-det { font-size: 0.68rem; color: var(--ink-muted); }
+
+/* ─── SPINE ─── */
+.book-spine {
+  width: 30px; min-width: 30px;
+  background: linear-gradient(to right, #1a1520, #251c30);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; padding: 1rem 0;
+}
+.spine-txt {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: 'Playfair Display', serif; font-size: 0.55rem;
+  letter-spacing: 0.18em; color: rgba(255,255,255,0.22); text-transform: uppercase;
+}
+.spine-pen {
+  position: absolute; bottom: 1.4rem; right: -3px;
+  width: 7px; height: 110px;
+  background: linear-gradient(to bottom, #2a2535 0%, #3d3050 18%, #7060a8 50%, #c9a84c 82%, #e8c060 90%, #2a2535 100%);
+  border-radius: 3px 3px 1px 1px;
+  box-shadow: 1px 2px 5px rgba(0,0,0,0.32);
+}
+.spine-pen::after {
+  content: ''; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
+  border-left: 3.5px solid transparent; border-right: 3.5px solid transparent;
+  border-top: 7px solid #c9a84c;
+}
+
+/* ─── PAGE COUNTER ─── */
+#pgctr {
+  position: fixed; bottom: 1.1rem; right: calc(30px + 1.2rem);
+  font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 0.08em;
+  font-weight: 500; z-index: 20; pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-name">Ariel <em>Oyinlade</em></div>
+    <div class="sb-sub">a notebook portfolio</div>
+  </div>
+  <nav class="ch-nav" id="chNav">
+    <button class="ch-tab active" data-i="0">
+      <span class="ch-n">01</span>
+      <div><div class="ch-title">Cover</div><div class="ch-sub">~ closed ~</div></div>
+    </button>
+    <button class="ch-tab" data-i="1">
+      <span class="ch-n">02</span>
+      <div><div class="ch-title">Contents</div><div class="ch-sub">~ index ~</div></div>
+    </button>
+    <button class="ch-tab" data-i="2">
+      <span class="ch-n">03</span>
+      <div><div class="ch-title">About</div><div class="ch-sub">who I am</div></div>
+    </button>
+    <button class="ch-tab" data-i="3">
+      <span class="ch-n">04</span>
+      <div><div class="ch-title">Experience</div><div class="ch-sub">Ricoh + cumula</div></div>
+    </button>
+    <button class="ch-tab" data-i="4">
+      <span class="ch-n">05</span>
+      <div><div class="ch-title">Skills</div><div class="ch-sub">the toolkit</div></div>
+    </button>
+    <button class="ch-tab" data-i="5">
+      <span class="ch-n">06</span>
+      <div><div class="ch-title">Music</div><div class="ch-sub">Grade 5</div></div>
+    </button>
+    <button class="ch-tab" data-i="6">
+      <span class="ch-n">07</span>
+      <div><div class="ch-title">Books</div><div class="ch-sub">on the shelf</div></div>
+    </button>
+    <button class="ch-tab" data-i="7">
+      <span class="ch-n">08</span>
+      <div><div class="ch-title">Connect</div><div class="ch-sub">find me</div></div>
+    </button>
+  </nav>
+  <div class="key-hint">← → keys to flip</div>
+</aside>
+
+<!-- ─── BOOK ─── -->
+<div class="book-area">
+  <div class="book-spreads" id="spreads">
+
+    <!-- ══ 01 COVER ══ -->
+    <div class="spread cover-spread active" data-i="0">
+      <div class="cv-badge">
+        <div class="cv-badge-vol">vol.</div>
+        <div class="cv-badge-num">II</div>
+        <div class="cv-badge-yr">2026</div>
+      </div>
+      <div class="cv-body">
+        <div class="cv-label">A Portfolio</div>
+        <span class="cv-first">Ariel</span>
+        <span class="cv-last">Oyinlade</span>
+        <div class="cv-tagline">Data <span>·</span> AI <span>·</span> Curiosity</div>
+        <div class="cv-open">~ open me ~</div>
+        <div class="cv-mono">AO</div>
+      </div>
+      <div class="cv-footer">
+        <span>An Honest Account</span>
+        <span>UK · MMXXVI</span>
+      </div>
+    </div>
+
+    <!-- ══ 02 CONTENTS ══ -->
+    <div class="spread" data-i="1">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="margin-note">↳ flip in any order</div>
+          <div class="ph">
+            <span class="page-num">P. I</span>
+            <span class="stamp" style="text-decoration: line-through;">EX</span>&nbsp;<span class="stamp">Contents ~</span>
+          </div>
+          <h2 class="ph2">What's <em>inside</em>.</h2>
+          <p class="ps">six chapters, in no particular hurry.</p>
+          <ul class="ci-list">
+            <li class="ci">
+              <span class="ci-num">01</span>
+              <div class="ci-body"><div class="ci-t">About</div><div class="ci-s">who I am, on a slow afternoon</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 03</span>
+            </li>
+            <li class="ci">
+              <span class="ci-num">02</span>
+              <div class="ci-body"><div class="ci-t">Experience</div><div class="ci-s">Ricoh, then cumula, then ?</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 05</span>
+            </li>
+            <li class="ci">
+              <span class="ci-num">03</span>
+              <div class="ci-body"><div class="ci-t">Skills</div><div class="ci-s">an honest inventory</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 07</span>
+            </li>
+            <li class="ci">
+              <span class="ci-num">04</span>
+              <div class="ci-body"><div class="ci-t">Music</div><div class="ci-s">Grade 5 piano · patient repetition</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 09</span>
+            </li>
+            <li class="ci">
+              <span class="ci-num">05</span>
+              <div class="ci-body"><div class="ci-t">Books</div><div class="ci-s">what's on the shelf, rated /10</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 11</span>
+            </li>
+            <li class="ci">
+              <span class="ci-num">06</span>
+              <div class="ci-body"><div class="ci-t">Connect</div><div class="ci-s">pull up a chair, drop a line</div></div>
+              <div class="ci-dot"></div>
+              <span class="ci-p">p. 13</span>
+            </li>
+          </ul>
+        </div>
+        <div class="page page-right">
+          <div class="ph">
+            <span class="page-num">P. II</span>
+            <span class="annotation" style="font-size:0.85rem;">~ a note ~</span>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.1rem;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div class="av-box">AO</div>
+              <div class="av-cap">Hi! I'm Ariel.</div>
+            </div>
+            <div>
+              <div style="font-family:'Caveat',cursive;font-size:1rem;color:var(--purple);margin-bottom:0.5rem;">before we start ~</div>
+              <p style="font-size:0.77rem;color:var(--ink-soft);line-height:1.72;">This is the slow version of a portfolio. I wanted somewhere I could put the work, the music, and the books all in one place — without pretending they're separate things.</p>
+            </div>
+          </div>
+          <div class="intro-box">
+            <div class="intro-label">how to read this:</div>
+            <ul class="how-list">
+              <li>tap any tab on the left to flip there</li>
+              <li>← → keys turn pages, like a real one</li>
+              <li>scribbles in lilac are mine, in the margin</li>
+              <li>sticky notes mean: don't miss this bit</li>
+            </ul>
+          </div>
+          <div class="annotation" style="margin-top:0.8rem;font-size:0.8rem;">— Ariel</div>
+          <div class="sticky sy" style="bottom:2.2rem;right:1.4rem;transform:rotate(1.8deg);font-size:0.77rem;">
+            you can flip out of order —<br>it's a book, not a queue ✨
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 03 ABOUT ══ -->
+    <div class="spread" data-i="2">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="margin-note">↳ never stay inside</div>
+          <div class="ph">
+            <span class="page-num">P. 01</span>
+            <span class="stamp">CHAP · about me ~</span>
+          </div>
+          <h2 class="ph2">Curious by nature,<br><em>strategic</em> by habit.</h2>
+          <div class="pdiv"></div>
+          <div class="pb">
+            <p>I'm a second-year Degree Apprentice in Digital &amp; Technology Solutions (Data Analysis), based in the UK, working at Ricoh UK in a pre-sales and consulting capacity — leading commercial discovery, shaping bids, and designing Power BI data architecture.</p>
+            <p>Alongside my apprenticeship, I'm building <em style="color:var(--purple);">cumula</em> — an AI-powered GCSE revision app for UK students that automates the diagnostic loop a good tutor runs in their first session. I started my first ecommerce business at 15 — the builder instinct has never really switched off.</p>
+            <p>Outside of work, I find balance through piano, books, and long walks. I believe the most interesting people never stay inside one box.</p>
+          </div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 02</span></div>
+          <div style="font-size:0.75rem;color:var(--ink-muted);font-weight:500;margin-bottom:0.4rem;">a few numbers about me ↓</div>
+          <div class="stats">
+            <div class="stat-c">
+              <div class="stat-tab" style="background:var(--sy);"></div>
+              <div class="stat-n">Y2</div>
+              <div class="stat-l">Degree Apprentice</div>
+              <div class="stat-s">Ricoh UK · since 2024</div>
+            </div>
+            <div class="stat-c">
+              <div class="stat-tab" style="background:var(--sp);"></div>
+              <div class="stat-n">5</div>
+              <div class="stat-l">Piano Grade</div>
+              <div class="stat-s">ABRSM · still practising</div>
+            </div>
+            <div class="stat-c">
+              <div class="stat-tab" style="background:var(--sb);"></div>
+              <div class="stat-n">15</div>
+              <div class="stat-l">First Business</div>
+              <div class="stat-s">ecommerce · the bug stuck</div>
+            </div>
+            <div class="stat-c">
+              <div class="stat-tab" style="background:#d5f7e8;"></div>
+              <div class="stat-n">UK</div>
+              <div class="stat-l">Based · Remote</div>
+              <div class="stat-s">✉ arieloyinlade@gmail.com</div>
+            </div>
+          </div>
+          <div class="sticky sp" style="bottom:2.2rem;right:1.4rem;transform:rotate(-1.6deg);">
+            <strong style="font-size:0.8rem;">currently obsessed with:</strong><br>
+            · RAG vs exam-board specs<br>
+            · Power BI semantic models<br>
+            · Liszt at 6am (why)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 04 EXPERIENCE ══ -->
+    <div class="spread" data-i="3">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="ph"><span class="page-num">P. 03</span></div>
+          <div class="exp-co-label">~ ricoh uk ~</div>
+          <div class="exp-card">
+            <div class="exp-date">2024 — Present</div>
+            <div class="exp-co">Ricoh UK</div>
+            <div class="exp-role">Degree Apprentice — Data Analysis</div>
+            <div class="exp-desc">Working within a pre-sales and consulting function — leading commercial discovery and qualification, managing bids, and designing Power BI data architecture. Internal monday.com administrator. Exploring AI/automation MVP initiatives.</div>
+            <div class="exp-note">↳ this is where I learned bids ≠ just price.</div>
+            <div class="tags">
+              <span class="tag tg">Power BI</span>
+              <span class="tag tp">Bid Management</span>
+              <span class="tag tb">Data Architecture</span>
+              <span class="tag tc">monday.com</span>
+              <span class="tag to">M365</span>
+              <span class="tag tv">AI / Automation</span>
+            </div>
+          </div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 04</span></div>
+          <div class="exp-co-label">~ cumula ~</div>
+          <div class="exp-card">
+            <div class="exp-date">2026 — Present</div>
+            <div class="exp-co">cumula</div>
+            <div class="exp-role">Founder — GCSE Revision App</div>
+            <div class="exp-desc">AI-powered revision tool for UK GCSE students. The core loop: a per-student diagnostic grounded in the actual exam-board spec, a prioritised topic-level focus-list, and a daily activity map. Targeting Year 10 / 11 across AQA and Edexcel.</div>
+            <div class="exp-note">↳ 127 / 200 on the waitlist as of last Friday.</div>
+            <div class="tags">
+              <span class="tag tb">EdTech</span>
+              <span class="tag tv">AI / LLMs</span>
+              <span class="tag tz">Next.js</span>
+              <span class="tag tb">Postgres</span>
+              <span class="tag tt">RAG</span>
+              <span class="tag ty">Pre-launch</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 05 SKILLS ══ -->
+    <div class="spread" data-i="4">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="ph">
+            <span class="page-num">P. 05</span>
+            <span class="stamp">~ working toolkit ~</span>
+          </div>
+          <h2 class="ph2">An honest <em>inventory</em>.</h2>
+          <div class="pdiv"></div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">📊</span><span class="sk-name">Data &amp; Analytics</span></div>
+            <div class="sk-items">
+              <span class="sk-item">Power BI</span><span class="sk-item">SQL</span><span class="sk-item">Dataverse</span><span class="sk-item">Excel</span><span class="sk-item">RFM Analysis</span>
+            </div>
+          </div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">🤖</span><span class="sk-name">AI &amp; Automation</span></div>
+            <div class="sk-items">
+              <span class="sk-item">Claude</span><span class="sk-item">Copilot Studio</span><span class="sk-item">Claude Code</span><span class="sk-item">Power Automate</span><span class="sk-item">Prompt Eng.</span>
+            </div>
+          </div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">🏗️</span><span class="sk-name">Build &amp; Deploy</span></div>
+            <div class="sk-items">
+              <span class="sk-item">React</span><span class="sk-item">Vercel</span><span class="sk-item">Lovable</span><span class="sk-item">v0</span><span class="sk-item">SharePoint</span>
+            </div>
+          </div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 06</span></div>
+          <div class="annotation" style="margin-bottom:1rem;font-size:0.85rem;">(the other half)</div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">📝</span><span class="sk-name">Pre-Sales &amp; Bids</span></div>
+            <div class="sk-items">
+              <span class="sk-item">Discovery</span><span class="sk-item">Qualification</span><span class="sk-item">Bid Writing</span><span class="sk-item">Commercial Analysis</span>
+            </div>
+          </div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">📣</span><span class="sk-name">Marketing &amp; Brand</span></div>
+            <div class="sk-items">
+              <span class="sk-item">Brand Strategy</span><span class="sk-item">Photography</span><span class="sk-item">Social Media</span><span class="sk-item">Content</span>
+            </div>
+          </div>
+          <div class="sk-sec">
+            <div class="sk-hd"><span class="sk-icon">🗂️</span><span class="sk-name">Project &amp; Ops</span></div>
+            <div class="sk-items">
+              <span class="sk-item">monday.com</span><span class="sk-item">Teams</span><span class="sk-item">Stakeholder Mgmt</span><span class="sk-item">Agile</span>
+            </div>
+          </div>
+          <div class="learn-box">
+            <div class="learn-lbl">learning right now:</div>
+            <div class="learn-txt">Postgres internals · evals for LLM apps · how to write a better PRD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 06 MUSIC ══ -->
+    <div class="spread" data-i="5">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="margin-note">↳ patience is the practice</div>
+          <div class="ph">
+            <span class="page-num">P. 07</span>
+            <span class="stamp">~ beyond work ~</span>
+          </div>
+          <h2 class="ph2">Music, <em>discipline</em>,<br>and play.</h2>
+          <div class="pdiv"></div>
+          <div class="music-c">
+            <div class="music-grade">Grade 5</div>
+            <div class="music-sub">Piano · ABRSM</div>
+          </div>
+          <div class="annotation" style="font-size:0.82rem;">↳ patient repetition, slight edge.</div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 08</span></div>
+          <div class="pb" style="margin-top:1rem;">
+            <p>I've been playing piano to Grade 5 level — a discipline that quietly mirrors the way I approach everything else: patient repetition, structured improvement, and the satisfaction of something that clicks after practice.</p>
+            <p>Music is where I step away from screens. It keeps my thinking balanced and reminds me that not everything worth doing has a metric attached.</p>
+            <p>Currently working through some Liszt and Chopin nocturnes — because apparently I enjoy making things harder for myself.</p>
+          </div>
+          <div class="sticky sb" style="bottom:2.8rem;right:1.4rem;transform:rotate(1.2deg);max-width:165px;">
+            <strong>6am practice session:</strong><br>
+            questionable decision.<br>no ragrets. 🎹
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 07 BOOKS ══ -->
+    <div class="spread" data-i="6">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="margin-note">↳ always reading</div>
+          <div class="ph">
+            <span class="page-num">P. 09</span>
+            <span class="stamp">~ on the shelf ~</span>
+          </div>
+          <h2 class="ph2">Books that <em>shaped</em><br>my thinking.</h2>
+          <div class="pdiv"></div>
+          <div class="bk-list">
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/persuasion.jpg" alt="Persuasion"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">Persuasion <span class="bk-badge">reading</span></div></div>
+                <div class="bk-author">Jane Austen</div>
+                <div class="bk-note">Second chances, quiet conviction, late-blooming clarity.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/slight-edge.jpg" alt="The Slight Edge"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">The Slight Edge</div><div class="bk-rating">9.1/10</div></div>
+                <div class="bk-author">Jeff Olson</div>
+                <div class="bk-note">Small daily choices, compounding over time.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/courage-to-be-disliked.jpg" alt="Courage to be Disliked"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">The Courage to be Disliked</div><div class="bk-rating">8.9/10</div></div>
+                <div class="bk-author">Kishimi &amp; Koga</div>
+                <div class="bk-note">Adlerian psychology as dialogue. Reframing.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/psychology-of-money.jpg" alt="Psychology of Money"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">The Psychology of Money</div><div class="bk-rating">7.9/10</div></div>
+                <div class="bk-author">Morgan Housel</div>
+                <div class="bk-note">Money is behavioural before it is mathematical.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 10</span></div>
+          <div class="bk-list" style="margin-top:0.4rem;">
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/pride-and-prejudice.jpg" alt="Pride and Prejudice"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">Pride and Prejudice</div><div class="bk-rating">7.2/10</div></div>
+                <div class="bk-author">Jane Austen</div>
+                <div class="bk-note">Witty, sharp, endlessly re-readable.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/atomic-habits.jpg" alt="Atomic Habits"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">Atomic Habits</div><div class="bk-rating">6.5/10</div></div>
+                <div class="bk-author">James Clear</div>
+                <div class="bk-note">Tiny systems, compounding results.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/diary-of-a-ceo.jpg" alt="Diary of a CEO"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">The Diary of a CEO</div><div class="bk-rating">6.8/10</div></div>
+                <div class="bk-author">Steven Bartlett</div>
+                <div class="bk-note">33 laws for building something that lasts.</div>
+              </div>
+            </div>
+            <div class="bk-row">
+              <div class="bk-thumb"><img src="assets/gods-smuggler.jpg" alt="God's Smuggler"/></div>
+              <div class="bk-det">
+                <div class="bk-tr"><div class="bk-title">God's Smuggler</div><div class="bk-rating">4.6/10</div></div>
+                <div class="bk-author">Brother Andrew</div>
+                <div class="bk-note">Conviction in action, behind the Iron Curtain.</div>
+              </div>
+            </div>
+          </div>
+          <div class="annotation" style="margin-top:0.9rem;font-size:0.8rem;">↳ ratings out of 10. recommendations welcome.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 08 CONNECT ══ -->
+    <div class="spread" data-i="7">
+      <div class="pages">
+        <div class="page page-left">
+          <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="ph">
+            <span class="page-num">P. 11</span>
+            <span class="stamp">~ find me ~</span>
+          </div>
+          <h2 class="ph2">Let's <em>connect</em>.</h2>
+          <div class="pdiv"></div>
+          <p class="pb" style="margin-bottom:1.3rem;">Whether it's a collaboration, an opportunity, or just a good conversation — I'm always open. Find me on LinkedIn or drop me an email.</p>
+          <div class="conn-links">
+            <a class="conn-link" href="mailto:arieloyinlade@gmail.com">
+              <div class="conn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13L20.5 6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div><div class="conn-lbl">Email</div><div class="conn-det">arieloyinlade@gmail.com</div></div>
+            </a>
+            <a class="conn-link" href="https://www.linkedin.com/in/ariel-oyinlade-753979268" target="_blank" rel="noopener">
+              <div class="conn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10V17M7 7.5V7.51" stroke-linecap="round"/><path d="M11 17V13.5C11 12.1 12.1 11 13.5 11S16 12.1 16 13.5V17M11 10.5V17" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div><div class="conn-lbl">LinkedIn</div><div class="conn-det">ariel-oyinlade</div></div>
+            </a>
+            <a class="conn-link" href="https://cumula.app" target="_blank" rel="noopener">
+              <div class="conn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="5.5" r="2.5"/><circle cx="12" cy="12" r="2.5" opacity=".7"/><circle cx="12" cy="18.5" r="2.5" opacity=".45"/>
+                </svg>
+              </div>
+              <div><div class="conn-lbl">cumula</div><div class="conn-det">cumula.app — GCSE revision</div></div>
+            </a>
+          </div>
+        </div>
+        <div class="page page-right">
+          <div class="ph"><span class="page-num">P. 12</span></div>
+          <div style="height:calc(100% - 3rem);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0.9rem;">
+            <div style="font-family:'Playfair Display',serif;font-size:4.5rem;font-style:italic;color:var(--purple);opacity:0.25;">AO</div>
+            <div class="annotation" style="font-size:1.1rem;">Thanks for reading.</div>
+            <div style="font-size:0.76rem;color:var(--ink-muted);max-width:190px;line-height:1.75;">Built with intention, not template.<br>Updated as I grow.</div>
+            <div style="font-size:0.62rem;color:var(--ink-muted);margin-top:0.8rem;letter-spacing:0.1em;">© 2026 Ariel Oyinlade</div>
+          </div>
+          <div class="sticky sy" style="bottom:2.5rem;left:1.4rem;transform:rotate(-2deg);font-size:0.77rem;">
+            P.S. The Slight Edge is<br>a 9.1 for a reason.<br>Go read it. 📖
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /book-spreads -->
+
+  <!-- SPINE -->
+  <div class="book-spine">
+    <div class="spine-txt">Ariel Oyinlade · 2026</div>
+    <div class="spine-pen"></div>
+  </div>
+</div><!-- /book-area -->
+
+<div id="pgctr">01 / 08</div>
+
+<script>
+const spreads = Array.from(document.querySelectorAll('.spread'));
+const tabs = Array.from(document.querySelectorAll('.ch-tab'));
+const ctr = document.getElementById('pgctr');
+let cur = 0;
+
+function goTo(n) {
+  if (n < 0 || n >= spreads.length) return;
+  spreads[cur].classList.remove('active');
+  tabs[cur].classList.remove('active');
+  cur = n;
+  spreads[cur].classList.add('active');
+  tabs[cur].classList.add('active');
+  ctr.textContent = String(cur + 1).padStart(2, '0') + ' / 08';
+}
+
+tabs.forEach((t, i) => t.addEventListener('click', () => goTo(i)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(cur + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(cur - 1);
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 55) goTo(cur + (d < 0 ? 1 : -1));
+}, { passive: true });
+</script>
+</body>
+</html>
